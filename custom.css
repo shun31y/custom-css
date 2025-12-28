@@ -1,0 +1,629 @@
+/* @theme custom */
+@import "default";
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+
+.area {
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent);
+}
+
+
+/* General Components */
+:root {
+  font-family: "Hiragino Kaku Gothic Pro";
+  --main: #2C55C9;
+  --secondary: #3d3d3d;
+  --accent: #ff0051;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+section {
+  position: relative;
+  background-color: #ffffff;
+  font-size: 2.5rem;
+  padding: 96px 32px 42px 32px;
+}
+
+h1:nth-of-type(1) {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 100%;
+  height: 88px;
+  font-size: 52px;
+  color: #000;
+  font-weight: bolder;
+  display: flex;
+  align-items: center;
+  border-bottom: solid 1.5px #000;
+  padding: 0 32px;
+}
+
+h1:nth-of-type(1)::before {
+  content: '';
+  width: 64px;
+  height: 8px;
+  position: absolute;
+  bottom: 0;
+  left: 32px;
+  background-color: #000;
+}
+
+h1:nth-of-type(1)::after {
+  content: '';
+  position: fixed;
+  bottom: 42px;
+  left: 0;
+  width: 100%;
+  display: none;
+}
+
+section::before {
+  display: none;
+}
+
+section::after {
+  font-size: 18px;
+  content: attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total);
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 42px;
+  padding: 0 24px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bolder;
+  background-color: #ffd60a;
+  color: #000;
+  border-radius: 8px 0 0 0;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+h2 {
+  color: #000;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  color: var(--secondary);
+}
+
+h3 {
+  font-size: 1.1em;
+  font-weight: 400;
+}
+
+/* twoColumns */
+section.twoColumns {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  font-size: 180%; /* enlarge text to 1.8x */
+}
+
+section.twoColumns>div {
+  width: 50%;
+  padding-top: 32px;
+}
+
+section.twoColumns>div:nth-of-type(1) {
+  border-right: none;
+  padding-right: 32px;
+}
+
+section.twoColumns>div:nth-of-type(2) {
+  padding-left: 32px;
+}
+
+section.twoColumns>div>*+* {
+  margin-top: 16px;
+}
+
+/* twoColumns figures: stack vertically, cap to column width, limit to 2 */
+section.twoColumns figure.figure,
+section.twoColumns figure.fig,
+section.twoColumns .figure {
+  width: 100%;
+  margin-top: 24px;
+}
+
+section.twoColumns figure.figure img,
+section.twoColumns figure.fig img,
+section.twoColumns .figure img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+section.twoColumns figure:nth-of-type(n+3) {
+  display: none;
+}
+
+/* twoRows (split slide into upper/lower areas) */
+section.twoRows {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  font-size: 180%; /* enlarge text to 1.8x */
+}
+
+section.twoRows>div {
+  padding: 24px 32px 0 32px;
+}
+
+section.twoRows>div:nth-of-type(1) {
+  height: 60%;
+  border-bottom: none;
+  padding-bottom: 24px;
+}
+
+section.twoRows>div:nth-of-type(2) {
+  height: 40%;
+}
+
+/* twoRows figures: align horizontally, limit to 3, fit within row */
+section.twoRows .figure,
+section.twoRows figure.figure,
+section.twoRows figure.fig {
+  display: inline-block;
+  text-align: center;
+  width: calc((100% - 32px) / 3);
+  vertical-align: top;
+}
+
+/* Center figures horizontally when 1-2 items by centering inline flex */
+section.twoRows>div:has(figure) {
+  text-align: center;
+}
+
+/* Keep text content left-aligned inside twoRows even when figures are centered */
+section.twoRows>div:has(figure) h1,
+section.twoRows>div:has(figure) h2,
+section.twoRows>div:has(figure) h3,
+section.twoRows>div:has(figure) h4,
+section.twoRows>div:has(figure) h5,
+section.twoRows>div:has(figure) h6,
+section.twoRows>div:has(figure) p,
+section.twoRows>div:has(figure) ul,
+section.twoRows>div:has(figure) ol,
+section.twoRows>div:has(figure) pre,
+section.twoRows>div:has(figure) code {
+  text-align: left;
+}
+
+section.twoRows figure.figure img,
+section.twoRows figure.fig img,
+section.twoRows .figure img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+section.twoRows figure:nth-of-type(n+4) {
+  display: none;
+}
+
+/* Title Page */
+section.title::before {
+  content: '';
+  position: absolute;
+  right: 8%;
+  bottom: 10%;
+  width: 80%;
+  height: 20%;
+  display: block; /* override global section::before { display: none; } */
+  background-image: url("file:///Users/katoushun/Isogawarp/assets/KeioLogo.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Hide pagination on title page (keep logo on ::before) */
+section.title::after {
+  display: none;
+}
+
+section.subTitle::before {
+  display: none;
+}
+
+section.title {
+  background-color: #ffffff;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 300px 0 40px 0 !important;
+}
+
+section.subTitle {
+  background-color: #ffffff;
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 !important;
+}
+
+section.title>h1 {
+  font-size: 62px;
+  color: #000;
+  padding: 0 80px;
+  position: static;
+  display: block;
+  height: auto;
+  border: none;
+  align-self: flex-start;
+  text-align: left;
+  margin: 0 0 12px 0;
+}
+
+section.subTitle>h1 {
+  font-size: 62px;
+  color: #000000;
+  padding: 32px 80px !important;
+  position: relative;
+  height: auto;
+  border-bottom: solid 1.5px #000000;
+}
+
+section.title>h1::after,
+section.title>h1::before {
+  display: none;
+}
+
+section.subTitle>h1::after {
+  display: none;
+}
+
+section.subTitle>h1::before {
+  content: none;
+  display: none;
+}
+
+section.title>h1+* {
+  margin-top: 12px; /* push author/date block downward */
+}
+
+section.subTitle>h1+* {
+  margin-top: 32px;
+}
+
+section.title h2 {
+  font-size: 1.05em;
+  font-weight: 700;
+  color: #000;
+  padding: 0 80px;
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+/* Push author/date block downward toward logo */
+section.title h2:first-of-type {
+  margin-top: 18vh !important;
+}
+
+section.title h3 {
+  font-size: 1.05em;
+  font-weight: 400;
+  color: #000;
+  padding: 0 80px;
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+/* Move author/date block downward on title page */
+section.title h3:first-of-type {
+  margin-top: 18vh !important;
+}
+
+section.title p {
+  padding: 0 80px;
+  margin: 0 0 8px 0;
+  text-align: left;
+  font-size: 0.8em;
+}
+
+section.title>* {
+  padding-left: 80px;
+}
+
+section.subTitle>* {
+  padding-left: 192px;
+}
+
+/* Overriding Settings */
+section.grayPage>h1:nth-of-type(1),
+section.grayPage::before {
+  color: var(--secondary);
+}
+
+section.grayPage>h1:nth-of-type(1)::before,
+section.grayPage::after {
+  background-color: var(--secondary);
+}
+
+section.grayPage>h1:nth-of-type(1),
+section.grayPage>h1:nth-of-type(1)::after,
+section.grayPage>h1:nth-of-type(1)::before,
+section.grayPage.twoColumns>div:nth-of-type(1) {
+  border-color: var(--secondary);
+}
+
+section.subTitle {
+  background-color: #ffffff;
+}
+
+section.title>h2,
+section.subTitle>h2 {
+  color: #000000;
+}
+
+section.subTitle::after {
+  background-color: #ffd60a;
+  color: var(--secondary);
+}
+
+section.subTitle>h1:nth-of-type(1)::after {
+  content: '';
+  position: fixed;
+  bottom: 42px;
+  left: 0;
+  width: 100%;
+  border-bottom: solid 1.5px #000000;
+}
+
+/* Specific Components */
+.katex {
+  font-family: "Hiragino Kaku Gothic Pro";
+  font-size: 1.05em;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.box {
+  padding: 16px 16px 16px 32px;
+  position: relative;
+  background-color: whitesmoke;
+}
+
+.box::before {
+  content: '';
+  width: 8px;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.box>h2:nth-of-type(1) {
+  color: inherit;
+}
+
+.blue {
+  background-color: #d8dff4;
+}
+
+.blue::before {
+  background-color: #2C55C9;
+}
+
+.blue>h2:nth-of-type(1) {
+  color: #2C55C9;
+  margin: 0;
+  font-size: 0.8em;
+}
+
+.blue strong {
+  color: #2C55C9;
+  text-decoration: underline;
+}
+
+.green {
+  background-color: #dbecdc;
+}
+
+.green::before {
+  background-color: #01ad09;
+}
+
+.green>h2:nth-of-type(1) {
+  color: #01ad09;
+  margin: 0;
+  font-size: 0.8em;
+}
+
+.green strong {
+  color: #01ad09;
+  text-decoration: underline;
+}
+
+.yellow {
+  background-color: #f5f0c6;
+}
+
+.yellow::before {
+  background-color: #b47800;
+}
+
+.yellow>h2:nth-of-type(1) {
+  color: #b47800;
+  margin: 0;
+  font-size: 0.8em;
+}
+
+.yellow strong {
+  color: #b47800;
+  text-decoration: underline;
+}
+
+.red {
+  background-color: #f0dce3;
+}
+
+.red::before {
+  background-color: #ad0140;
+}
+
+.red>h2:nth-of-type(1) {
+  color: #ad0140;
+  margin: 0;
+  font-size: 0.8em;
+}
+
+.red strong {
+  color: #ad0140;
+  text-decoration: underline;
+}
+
+.downarrow {
+  width: 30px;
+  display: block;
+  margin-left: 50px;
+  background: var(--main);
+  height: calc(tan(60deg) * 30px / 2);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: rotate(180deg);
+}
+
+.uparrow {
+  width: 30px;
+  display: block;
+  margin-left: 50px;
+  background: var(--main);
+  height: calc(tan(60deg) * 30px / 2);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.tag {
+  display: inline-block;
+  color: white;
+  padding: 16px 32px;
+  font-size: 32px;
+  font-weight: bolder;
+}
+
+.main {
+  background-color: var(--main);
+}
+
+.accent {
+  background-color: var(--accent);
+}
+
+code {
+  background-color: rgba(114, 114, 114, 0.2);
+}
+
+mark {
+  padding: 8px;
+  background-color: var(--accent);
+  color: white;
+}
+
+img {
+  background-color: #ffffff;
+}
+
+ul {
+  padding: 0 32px;
+}
+
+img[alt~="center"] {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Figure + caption helper */
+figure.figure,
+figure.fig,
+.figure {
+  margin: 16px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+}
+
+figure.figure img,
+figure.fig img,
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+figure.figure figcaption,
+figure.fig figcaption,
+.figure figcaption {
+  font-size: 15px;
+  color: #3d3d3d;
+  text-align: center;
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+/* Center captions under figures inside twoRows */
+section.twoRows figure.figure figcaption,
+section.twoRows figure.fig figcaption,
+section.twoRows .figure figcaption {
+  display: block;
+  width: 100%;
+  margin: 4px auto 0 auto;
+  text-align: center;
+}
+
+pre {
+  font-family: "Hiragino Kaku Gothic Pro";
+  font-size: 1.5rem;
+  background-color: #3d3d3d;
+  color: white;
+}
+
+section.Ref {
+  font-size: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* 上詰め */
+  align-items: flex-start;      /* 左寄せ */
+  padding: 32px 32px 42px 32px !important;
+  gap: 12px;                    /* 任意で適度な行間隔 */
+}
+/* Ref 見出しの下に余白を確保 */
+section.Ref h1 {
+  margin: 0 0 24px 0;
+  padding: 0 40px;    /* 他ページと同じ水平方向の余白に合わせる */
+  box-sizing: border-box;
+}
+
+/* h1 の直後の要素を少し下げる（任意） */
+section.Ref h1 + * {
+  margin-top: 70px;
+}
